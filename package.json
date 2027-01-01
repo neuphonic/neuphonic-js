@@ -1,10 +1,16 @@
 {
   "name": "@neuphonic/neuphonic-js",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "description": "The official Neuphonic Typescript (Javascript) library ",
   "author": "Neuphonic Team",
   "repository": "https://github.com/neuphonic/neuphonic-js",
   "type": "module",
+  "files": [
+    "dist/*.js",
+    "dist/*.cjs",
+    "dist/*.d.ts",
+    "dist/*.map"
+  ],
   "source": "src/index.ts",
   "engines": {
     "npm": ">=8.0.0",
@@ -35,8 +41,10 @@
     "test": "jest --verbose --runInBand --bail --setupFiles dotenv/config",
     "test:watch": "jest --watch",
     "test:ci": "jest --bail --runInBand --ci --setupFiles dotenv/config",
+    "check:pack": "node scripts/check-pack.mjs",
+    "test:pack": "node --test scripts/check-pack.test.mjs",
     "prettier": "prettier --write .",
-    "prepublishOnly": "rm -rf dist && npm run build"
+    "prepublishOnly": "rm -rf dist && npm run build && npm run check:pack"
   },
   "devDependencies": {
     "@babel/core": "^7.23.3",

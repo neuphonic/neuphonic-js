@@ -341,5 +341,5 @@ chat.onAudio(async (audio) => {
 You can connect MCP servers to your Agent to provide it with any functionality you need.
 
 ```typescript
-client.createAgent({ agent_id: '<AGENT ID>', mcp_servers: ['https://f745add9e6f1.ngrok-free.app/sse'] });
+client.createAgent({ agent_id: '<AGENT ID>', mcp_servers: ['https://<YOUR_MCP_SERVER>/sse'] });
 ```
